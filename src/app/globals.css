@@ -1,54 +1,55 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --pizza-red: #DC2626;
+  --pizza-red: #D92D20;
   --pizza-orange: #EA580C;
-  --pizza-cream: #FFF8F0;
+  --pizza-cream: #FBF7F0;
   --pizza-brown: #92400E;
   --pizza-gold: #F59E0B;
-  --pizza-dark: #1C1917;
+  --pizza-dark: #14110F;
 
-  --background: #FFF8F0;
+  --background: #FBF7F0;
   --foreground: #1C1917;
   --card: #FFFFFF;
   --card-foreground: #1C1917;
   --popover: #FFFFFF;
   --popover-foreground: #1C1917;
-  --primary: #DC2626;
+  --primary: #D92D20;
   --primary-foreground: #FFFFFF;
   --secondary: #FEF2F2;
-  --secondary-foreground: #DC2626;
-  --muted: #F5F5F4;
+  --secondary-foreground: #D92D20;
+  --muted: #F3EDE2;
   --muted-foreground: #78716C;
   --accent: #EA580C;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #E7E5E4;
-  --input: #E7E5E4;
-  --ring: #DC2626;
+  --border: #E8E0D5;
+  --input: #E8E0D5;
+  --ring: #D92D20;
   --radius: 0.75rem;
 }
 
 .dark {
-  --background: #1C1917;
+  --background: #14110F;
   --foreground: #FAFAF9;
-  --card: #292524;
+  --card: #1E1A17;
   --card-foreground: #FAFAF9;
-  --popover: #292524;
+  --popover: #1E1A17;
   --popover-foreground: #FAFAF9;
   --primary: #EF4444;
   --primary-foreground: #FFFFFF;
-  --secondary: #44403C;
+  --secondary: #2E2723;
   --secondary-foreground: #FAFAF9;
-  --muted: #44403C;
+  --muted: #29231F;
   --muted-foreground: #A8A29E;
   --accent: #F97316;
   --accent-foreground: #FFFFFF;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
-  --border: #44403C;
-  --input: #44403C;
+  --border: #332C27;
+  --input: #332C27;
   --ring: #EF4444;
 }
 
@@ -59,12 +60,32 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+/* Editorial Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Custom scrollbar */

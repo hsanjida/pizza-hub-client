@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { signInWithPopup, signOut as firebaseSignOut } from "firebase/auth";
-import { firebaseAuth, googleProvider } from "@/lib/firebase";
+import { getFirebaseAuth, googleProvider } from "@/lib/firebase";
 import api from "@/lib/api";
 import { User } from "@/types";
 
@@ -83,7 +83,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     role: "customer" | "vendor" = "customer",
     businessName?: string
   ): Promise<User> => {
-    const result = await signInWithPopup(firebaseAuth, googleProvider);
+    const auth = getFirebaseAuth();
+    const result = await signInWithPopup(auth, googleProvider);
     const idToken = await result.user.getIdToken();
     const { data } = await api.post("/auth/firebase", {
       idToken,
@@ -101,7 +102,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     localStorage.removeItem("token");
-    firebaseSignOut(firebaseAuth).catch(() => {});
+    try {
+      const auth = getFirebaseAuth();
+      firebaseSignOut(auth).catch(() => {});
+    } catch {}
     setUser(null);
     setToken(null);
   };

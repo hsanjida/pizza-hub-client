@@ -47,7 +47,7 @@ Frontend for **PizzaHub**, a modern, responsive pizza ordering and delivery plat
 - **Data Visualization**: [Recharts](https://recharts.org/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Notifications**: [Sonner](https://sonner.emilkowal.ski/)
-- **Authentication**: Firebase Authentication (Google Auth & Email/Password) + JWT
+- **Authentication**: Firebase Authentication (Google Auth & Email/Password) + JWT session
 - **HTTP Client**: Axios
 
 ---

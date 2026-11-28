@@ -185,3 +185,42 @@ td small { display: block; color: var(--muted); }
 .timeline { margin: 15px 0 0 6px; border-left: 2px solid var(--line); display: grid; gap: 12px; }
 .timeline li { display: flex; align-items: center; gap: 10px; padding-left: 14px; position: relative; }
 .timeline li::before { position: absolute; left: -5px; content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+@media(max-width: 900px) {
+  .category-grid a { flex-direction: column; }
+  .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero-grid { min-height: 440px; }
+}
+@media(max-width: 650px) {
+  .container { width: calc(100% - 32px); }
+  .header-row { flex-wrap: wrap; gap: 4px; padding-top: 9px; }
+  .main-nav { order: 3; width: 100%; gap: 20px; }
+  .main-nav a { padding-block: 10px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 27px; padding-block: 32px; }
+  .hero h1 { font-size: clamp(4.6rem, 13vw, 7.2rem); }
+  .hero-visual { margin-inline: 15px; }
+  .hero-image { height: clamp(245px, 64vw, 360px); }
+  .hero-stamp { left: -12px; width: 76px; height: 76px; font-size: .55rem; }
+  .hero-stamp svg { width: 19px; }
+  .category-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .category-grid a { border-bottom: 1px solid var(--line); font-size: .73rem; }
+  .category-grid a:nth-child(4) { border-left: 1px solid var(--line); }
+  .hero-description { margin-block: 18px; }
+  .why-grid, .how-grid, .detail-grid, .auth-layout { grid-template-columns: 1fr; }
+  .auth-art { min-height: 170px; }
+  .auth-panel { border-radius: 0 0 15px 15px; }
+  .footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: .85rem; }
+  .dashboard { grid-template-columns: minmax(0,1fr); }
+  .dashboard-sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
+  .dashboard-sidebar nav { display: flex; overflow-x: auto; }
+  .dashboard-sidebar nav a { flex-shrink: 0; }
+  .sidebar-user { padding-bottom: 8px; }
+}
+@media(max-width: 420px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .section-heading { align-items: start; flex-direction: column; }
+}
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spinner { animation-duration: 2s; }
+}
+

@@ -7,7 +7,11 @@ I built PizzaHub as a pizza marketplace for Dhaka. Customers can find neighborho
 - [PizzaHub website](https://pizza-hub-client-mu.vercel.app/)
 - [Browse the live menu](https://pizza-hub-client-mu.vercel.app/menu)
 - [Live API health check](https://pizza-hub-server-ten.vercel.app/api/health)
-- [Server repository](https://github.com/hsanjida/pizza-hub-server)
+
+## GitHub repositories
+
+- [PizzaHub client](https://github.com/hsanjida/pizza-hub-client)
+- [PizzaHub server](https://github.com/hsanjida/pizza-hub-server)
 
 ## What you can do
 

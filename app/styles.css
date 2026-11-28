@@ -126,3 +126,25 @@ button, summary, select { cursor: pointer; }
 .footer-grid p { max-width: 260px; }
 .footer-grid a:not(.brand):hover { text-decoration: underline; }
 .copyright { border-top: 1px solid #604a3b; color: #e3c9ad; margin-top: 30px; padding-block: 18px; font-size: .83rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: clamp(16px, 3vw, 27px); }
+.form-stack { display: grid; gap: 14px; }
+.form-stack > .button { justify-self: start; }
+label { display: block; min-width: 0; font-weight: 800; font-size: .88rem; }
+input, textarea, select { display: block; width: 100%; min-height: 42px; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; margin-top: 5px; font-weight: 550; }
+textarea { min-height: 88px; resize: vertical; }
+label small { display: block; color: var(--muted); margin-top: 4px; font-weight: 550; }
+.filter-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.filter-bar label { flex: 1 1 135px; }
+.filter-bar .button { min-height: 42px; }
+.state { min-height: 110px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 13px; color: var(--muted); }
+.spinner { width: 21px; height: 21px; border: 2px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.detail-grid { display: grid; gap: 36px; grid-template-columns: 1fr 1fr; }
+.detail-photo { width: 100%; aspect-ratio: 1.2; object-fit: cover; border-radius: 18px; }
+.photo-select { border: 2px solid transparent; border-radius: 7px; padding: 2px; }
+.photo-select[aria-pressed=true] { border-color: var(--brand); }
+.photo-select img { width: 55px; height: 49px; object-fit: cover; border-radius: 4px; }
+.auth-layout { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 890px); margin: auto; border-radius: 15px; overflow: hidden; }
+.auth-art { padding: 30px; display: flex; flex-direction: column; justify-content: end; min-height: 380px; color: #fff2dc; background: linear-gradient(180deg,#46251828,#37180cce), url('/food/hero.jpg') center / cover; }
+.auth-art p { font: clamp(2rem,5vw,4rem)/.93 var(--display); margin-top: 10px; }
+.auth-panel { border-radius: 0 15px 15px 0; }

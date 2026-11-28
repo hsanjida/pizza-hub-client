@@ -14,6 +14,15 @@ function returnPath() {
 }
 function parameters(form) { return Object.fromEntries(new FormData(form)); }
 
+const googleErrors = {
+  access_denied: 'Google sign-in was declined. If Google says the app is in testing, ask the project owner to add your Google account as a test user.',
+  redirect_uri_mismatch: 'The Google OAuth client must allow this site’s exact callback URL.',
+  state_mismatch: 'The Google sign-in session expired. Open a fresh sign-in page and try again.',
+  state_not_found: 'The Google sign-in session could not be found. Open a fresh sign-in page and allow its cookies.',
+  invalid_code: 'Google’s sign-in code could not be verified. Start a new sign-in attempt.',
+  account_not_linked: 'Sign in with your existing PizzaHub credentials to access this account.',
+};
+
 export function RequireUser({ children, role, redirectRole }) {
   const { user, loading, error, update } = useIdentity();
   const router = useRouter();
@@ -34,6 +43,7 @@ export function AuthPage({ signup }) {
   const router = useRouter();
   const [busy, setBusy] = useState('');
   const [role, setRole] = useState('customer');
+  const [googleError, setGoogleError] = useState('');
   async function submit(event) {
     event.preventDefault();
     setBusy('email');
@@ -50,13 +60,15 @@ export function AuthPage({ signup }) {
     finally { setBusy(''); }
   }
   async function google() {
+    setGoogleError('');
     setBusy('google');
     try {
       const next = returnPath();
-      const callbackURL = signup ? '/onboarding/google?role=' + role : next || '/dashboard';
+      const callbackURL = next || '/dashboard';
+      const newUserCallbackURL = signup && role === 'vendor' ? '/onboarding/google?role=vendor' : callbackURL;
       const { url } = await request('/auth/sign-in/social', {
         method: 'POST', body: { provider: 'google', callbackURL: window.location.origin + callbackURL,
-          newUserCallbackURL: window.location.origin + (signup ? callbackURL : '/onboarding/google?role=customer'),
+          newUserCallbackURL: window.location.origin + newUserCallbackURL,
           errorCallbackURL: window.location.origin + '/sign-in?oauth=failed', disableRedirect: true },
       });
       if (!url) throw new Error('Google sign-in could not be started.');
@@ -64,7 +76,10 @@ export function AuthPage({ signup }) {
     } catch (error) { toast.error(error.message); setBusy(''); }
   }
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).has('oauth')) toast.error('Google sign-in could not be completed.');
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('oauth') !== 'failed') return;
+    const code = params.get('error')?.toLowerCase();
+    setGoogleError(Object.hasOwn(googleErrors, code) ? googleErrors[code] : 'Google sign-in could not be completed. Try again from this page.');
   }, []);
   return <div className="container content">
     <div className="auth-layout">
@@ -72,6 +87,7 @@ export function AuthPage({ signup }) {
       <section className="panel auth-panel">
         <p className="eyebrow">{signup ? 'Join PizzaHub' : 'Welcome back'}</p>
         <h1>{signup ? 'Create an account' : 'Sign in'}</h1>
+        {googleError && <p className="mt-4 text-brand" role="alert">{googleError}</p>}
         {identityError?.status === 403 && <p className="mt-4 text-muted">{identityError.message}</p>}
         <form className="form-stack mt-6" onSubmit={submit}>
           {signup && <label>Full name<input name="name" autoComplete="name" minLength={2} maxLength={80} required /></label>}

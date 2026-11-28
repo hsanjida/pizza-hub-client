@@ -5,8 +5,8 @@ PizzaHub is a Dhaka pizza marketplace where customers discover local restaurants
 | Submission link | Value |
 | --- | --- |
 | Live site | Add the production Vercel client URL |
-| Client GitHub repository | Add the client GitHub URL |
-| Server GitHub repository | Add the server GitHub URL |
+| Client GitHub repository | [pizza-hub-client](https://github.com/hsanjida/pizza-hub-client) |
+| Server GitHub repository | [pizza-hub-server](https://github.com/hsanjida/pizza-hub-server) |
 
 ## Features
 

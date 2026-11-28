@@ -2,21 +2,22 @@
 
 I built PizzaHub as a pizza marketplace for Dhaka. Customers can find neighborhood pizzerias, explore their menus, and schedule delivery. Vendors manage their restaurants and incoming orders, while admins moderate menus and monitor platform activity.
 
-## Project links
+## Live project
 
-- [Client repository](https://github.com/hsanjida/pizza-hub-client)
+- [PizzaHub website](https://pizza-hub-client-mu.vercel.app/)
+- [Browse the live menu](https://pizza-hub-client-mu.vercel.app/menu)
+- [Live API health check](https://pizza-hub-server-ten.vercel.app/api/health)
 - [Server repository](https://github.com/hsanjida/pizza-hub-server)
 
-The public site URL will be added after deployment.
+## What you can do
 
-## Features
+| Role | Available features |
+| --- | --- |
+| Customer | Browse six menu categories, filter by location, sort by price, save favorites, schedule delivery, track orders, and review items and restaurants. |
+| Vendor | Manage a restaurant profile, upload menu photos, submit items for approval, accept or reject orders, and upgrade to Premium through Stripe Checkout. |
+| Admin | Review menu submissions, manage account access, and view subscription transactions. |
 
-- Featured menu, six food categories, text and location filters, and price sorting
-- Email and password registration, Google sign-in through Better Auth, and role-specific dashboards
-- Scheduled delivery requests, order history and status timelines
-- Restaurant and menu item reviews, favorites, and light and dark themes
-- Vendor menus with ImgBB image uploads, admin approval, and availability controls
-- Stripe Checkout for Premium vendor plans and a read-only admin payment history
+PizzaHub supports email and password accounts, Google sign-in, and light and dark themes.
 
 ## Stack
 
@@ -31,7 +32,9 @@ npm ci
 npm run dev
 ```
 
-The development site runs at `http://localhost:3000`. The client environment uses `API_ORIGIN=http://localhost:4000` in `.env.local` or `.env`. On Vercel, `API_ORIGIN` points to the deployed Express origin. The Next.js rewrite forwards browser requests from `/api/*` to the API on the same browser origin, so Better Auth session cookies belong to the website domain.
+The development site runs at `http://localhost:3000`. The only client environment variable is `API_ORIGIN`. I set it to `http://localhost:4000` in `.env.local` for development and `https://pizza-hub-server-ten.vercel.app` on Vercel. The Next.js rewrite forwards browser requests from `/api/*` to Express while keeping Better Auth session cookies on the website domain.
+
+The production build can also run locally.
 
 ```sh
 npm run build

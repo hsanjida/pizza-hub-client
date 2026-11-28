@@ -12,7 +12,7 @@ import { Modal } from './ui/dialog';
 
 const categoryIcons = [Pizza, Utensils, Flame, ChefHat, Store, Star];
 const query = (values) => new URLSearchParams(Object.entries(values).filter(([, value]) => value)).toString();
-const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.42 } };
+const fade = { initial: { opacity: .84, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.42 } };
 
 export function Badge({ value }) {
   return <span className={'badge badge-' + value}>{value}</span>;
@@ -47,7 +47,7 @@ function Home() {
   return <MotionConfig reducedMotion="user">
     <section className="hero">
       <div className="container hero-grid">
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
+        <motion.div className="hero-copy" initial={{ opacity: .9, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
           <p className="eyebrow hero-kicker"><MapPin size={15} /> The neighborhood pizza guide · Dhaka</p>
           <h1>Good pizza<br />lives <em>here.</em></h1>
           <p className="hero-description">From bubbling classics to bold new slices, discover Dhaka’s neighborhood pizzerias and get your favorites delivered.</p>
@@ -219,3 +219,4 @@ export function Storefront({ view, id }) {
   if (view === 'menu') return <Browse />;
   return <Home />;
 }
+
